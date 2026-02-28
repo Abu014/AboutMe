@@ -1,0 +1,209 @@
+@import "tailwindcss";
+:root {
+  /* 1. ЦВЕТА (Dark Tech Palette) */
+
+  /* Основные цвета бренда */
+  --color-primary: #4d6bff; /* Холодный технологичный синий для кнопок и акцентов */
+  --color-secondary: #3a3f47; /* Графитовый серый */
+  --color-accent: #6ea8ff; /* Мягкий голубой подсветки (минимально) */
+
+  /* Текст */
+  --color-text-primary: #ffffff; /* Основной белый текст */
+  --color-text-secondary: #c7c7c7; /* Вторичный текст */
+  --color-text-muted: #7f7f7f; /* Приглушённый текст */
+  --color-text-on-primary: #ffffff; /* Текст на кнопках и цветных элементах */
+
+  /* Фоны */
+  --color-bg-body: #0e0e0e; /* Глубокий тёмный фон */
+  --color-bg-section: #121212; /* Секции чуть светлее */
+  --color-bg-card: #1a1a1a; /* Карточки и блоки */
+  --color-bg-footer: #0d0d0d; /* Подвал ещё темнее */
+
+  /* Состояния (States) */
+  --color-success: #3ddc84;
+  --color-warning: #ffc107;
+  --color-error: #ff4f4f;
+  --color-info: #5dade2;
+
+  /* Границы (Borders) */
+  --color-border: #2a2a2a;
+  --color-border-light: #333333;
+
+  /* 2. ТИПОГРАФИКА */
+
+  --font-family-primary: "Inter", "Arial", sans-serif;
+  --font-family-heading: "Inter", "Arial", sans-serif; /* строгие заголовки без засечек */
+
+  /* Размеры шрифтов */
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.25rem;
+  --font-size-1xl: 1.61rem;
+  --font-size-2xl: 1.5rem;
+  --font-size-3xl: 1.875rem;
+  --font-size-4xl: 2.25rem;
+  --font-size-4xxl: 2.88rem;
+  --font-size-5xl: 3rem;
+
+  /* Линии и жирность */
+
+  --line-height-tight: 1.25;
+  --line-height-normal: 1.5;
+  --line-height-loose: 1.75;
+
+  --font-weight-light: 300;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* 3. ОТСТУПЫ */
+  --spacing-unit: 0.25rem;
+
+  --spacing-1: calc(var(--spacing-unit) * 1);
+  --spacing-2: calc(var(--spacing-unit) * 2);
+  --spacing-3: calc(var(--spacing-unit) * 3);
+  --spacing-4: calc(var(--spacing-unit) * 4);
+  --spacing-5: calc(var(--spacing-unit) * 5);
+  --spacing-6: calc(var(--spacing-unit) * 6);
+  --spacing-8: calc(var(--spacing-unit) * 8);
+  --spacing-10: calc(var(--spacing-unit) * 10);
+  --spacing-12: calc(var(--spacing-unit) * 12);
+  --spacing-15: calc(var(--spacing-unit) * 15); /* 60px */
+  --spacing-25: calc(var(--spacing-unit) * 25); /* 100px */
+
+  /* 4. ЛЕЙАУТ */
+  --container-hero-width: 1600px;
+  --container-max-width: 1200px;
+  --container-padding: var(--spacing-4);
+
+  --breakpoint-mobile: 480px;
+  --breakpoint-tablet: 768px;
+  --breakpoint-desktop: 1024px;
+  --breakpoint-wide: 1280px;
+
+  /* 5. СКРУГЛЕНИЯ */
+  --border-radius-none: 0;
+  --border-radius-sm: 2px;
+  --border-radius-base: 4px;
+  --border-radius-md: 6px;
+  --border-radius-lg: 8px;
+  --border-radius-xl: 12px;
+  --border-radius-full: 50%;
+
+  /* 6. ТЕНИ (строгие, минимальные) */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-base: 0 2px 6px rgba(0, 0, 0, 0.45);
+  --shadow-md: 0 6px 12px rgba(0, 0, 0, 0.55);
+  --shadow-lg: 0 12px 24px rgba(0, 0, 0, 0.6);
+
+  /* 7. АНИМАЦИИ */
+  --transition-base: all 0.25s ease;
+  --transition-colors: color 0.25s ease, background-color 0.25s ease,
+    border-color 0.25s ease;
+}
+/* 8. СПЕЦИАЛЬНЫЕ ПЕРЕМЕННЫЕ */
+
+/* Сброс стилей и базовые настройки */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-family-primary);
+  min-height: 100vh;
+  color: var(--color-text-primary);
+  background-color: var(--color-bg-body);
+}
+
+/* Анимированный строгий тёмный градиент */
+.gradient-animated {
+  background: linear-gradient(
+    -45deg,
+    var(--color-bg-footer),
+    var(--color-bg-section),
+    var(--color-bg-card),
+    var(--color-secondary)
+  );
+  background-size: 400% 400%;
+  background-attachment: fixed;
+  animation: gradientShift 10s ease infinite;
+  min-height: 100vh;
+}
+
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+.content-wrapper {
+  display: flex;
+  flex-direction: column;
+}
+
+.main-content {
+  display: flex;
+  flex-direction: column;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px; /* Отступ для фиксированного хедера */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Улучшаем производительность скролла */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+/* Плавные переходы для скролла */
+section {
+  scroll-margin-top: 80px;
+  margin: var(--spacing-15) 0;
+}
+
+/* Для Firefox */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-primary) var(--color-bg-body);
+}
+
+/* Для Chrome/Safari */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg-body);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-primary);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--color-primary) 80%, white);
+}
+
+/* Отключаем плавность если пользователь предпочитает */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

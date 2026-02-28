@@ -1,0 +1,106 @@
+/* components/layout/Header/Header.css */
+
+/* ========== ФИКСИРОВАННЫЙ ХЕДЕР ========== */
+.header-fixed {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  transform: translateY(-100%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.header-fixed--visible {
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.header-fixed__backdrop {
+  background: rgba(255, 255, 255, 0);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: all 0.4s ease;
+  padding: var(--spacing-4) 0;
+}
+
+.header-fixed--visible .header-fixed__backdrop {
+  border-bottom-color: rgba(255, 255, 255, 0.1);
+}
+
+.header-fixed__container {
+  max-width: var(--container-max-width);
+  margin: 0 auto;
+  padding: 0 var(--container-padding);
+}
+
+/* Стили для навигации в фиксированном хедере */
+.header-fixed__nav .pill-nav-items {
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+}
+
+.header-fixed__nav .pill {
+  background: black;
+  border: 1px solid rgba(0, 0, 0, 0.3) !important;
+  color: var(--color-bg-primary) !important;
+  transition: var(--transition-base) !important;
+}
+
+.header-fixed__nav .pill:hover {
+  background: rgba(0, 0, 0, 0.1) !important;
+  border-color: rgba(255, 255, 255, 0.5) !important;
+}
+
+.header-fixed__nav .pill.is-active {
+  background: rgba(255, 255, 255, 0.15) !important;
+  border-color: rgba(255, 255, 255, 0.5) !important;
+}
+
+.header-fixed__nav .pill-logo {
+  background: var(--color-bg-body) !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+}
+
+.header-fixed__nav .logo-wrapper {
+  color: var(--color-text-primary) !important;
+}
+
+/* ========== СТАТИЧЕСКИЙ ХЕДЕР ========== */
+.header-static {
+  position: relative;
+  z-index: 10;
+}
+
+.header-static__nav {
+  margin-bottom: var(--spacing-8);
+}
+
+/* ========== АДАПТИВНОСТЬ ========== */
+@media (max-width: 768px) {
+  .header-fixed__backdrop {
+    padding: var(--spacing-3) 0;
+  }
+
+  .header-fixed__container {
+    padding: 0 var(--spacing-4);
+  }
+
+  .header-static__nav {
+    margin-bottom: var(--spacing-6);
+  }
+}
+
+@media (max-width: 480px) {
+  .header-fixed__container {
+    padding: 0 var(--spacing-3);
+  }
+
+  .header-static__nav {
+    margin-bottom: var(--spacing-4);
+  }
+}
+
+/* Гарантируем, что контент не скрывается под фиксированным хедером */

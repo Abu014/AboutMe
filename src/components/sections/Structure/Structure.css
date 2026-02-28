@@ -1,0 +1,218 @@
+.structure-section {
+  padding: var(--spacing-12) 0;
+  background: var(--color-bg-body);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Синие полоски сверху и снизу */
+.structure-section::before,
+.structure-section::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--color-primary),
+    var(--color-accent),
+    var(--color-primary),
+    transparent
+  );
+}
+
+.structure-section::before {
+  top: 0;
+}
+
+.structure-section::after {
+  bottom: 0;
+}
+
+.structure-container {
+  max-width: var(--container-max-width);
+  margin: 0 auto;
+  padding: 0 var(--container-padding);
+}
+
+/* Заголовок секции */
+.structure-header {
+  text-align: center;
+  margin-bottom: var(--spacing-10);
+}
+
+.structure-title {
+  color: var(--color-text-primary);
+  font-size: var(--font-size-4xxl);
+  font-weight: var(--font-weight-bold);
+  margin-bottom: var(--spacing-3);
+  line-height: var(--line-height-tight);
+}
+
+.structure-subtitle {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-2xl);
+  line-height: var(--line-height-normal);
+  max-width: 540px;
+  margin: 0 auto;
+}
+
+/* 4 горизонтальные карточки */
+.structure-cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--spacing-6);
+  margin-bottom: var(--spacing-10);
+}
+
+.structure-card {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-xl);
+  padding: var(--spacing-6);
+  text-align: justify;
+  transition: var(--transition-base);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.structure-card:hover {
+  border-color: var(--color-primary);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.structure-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
+  opacity: 0;
+  transition: var(--transition-base);
+}
+
+.structure-card:hover::before {
+  opacity: 1;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-bottom: var(--spacing-4);
+}
+
+.card-number {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-primary);
+  background: color-mix(in srgb, var(--color-primary) 10%, transparent);
+  padding: var(--spacing-1) var(--spacing-3);
+  border-radius: var(--border-radius-full);
+}
+
+.card-icon {
+  font-size: 28px;
+  color: var(--color-text-secondary);
+}
+
+.card-title {
+  color: var(--color-text-primary);
+  font-size: var(--font-size-1xl);
+  font-weight: var(--font-weight-semibold);
+  margin-bottom: var(--spacing-3);
+  line-height: var(--line-height-tight);
+  width: 100%;
+  text-align: left;
+}
+
+.card-description {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-lg);
+  line-height: var(--line-height-normal);
+  margin: 0;
+  width: 100%;
+  text-align: left;
+}
+
+/* Дополнительная информация */
+.structure-info {
+  background: color-mix(in srgb, var(--color-bg-card) 80%, transparent);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-lg);
+  padding: var(--spacing-6);
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto;
+  backdrop-filter: blur(10px);
+}
+
+.info-text {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xl);
+  line-height: var(--line-height-loose);
+  margin: 0;
+}
+
+/* Адаптивность */
+@media (max-width: 1024px) {
+  .structure-cards {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-4);
+  }
+}
+
+@media (max-width: 768px) {
+  .structure-section {
+    padding: var(--spacing-8) 0;
+  }
+
+  .structure-title {
+    font-size: var(--font-size-3xl);
+  }
+
+  .structure-subtitle {
+    font-size: var(--font-size-base);
+  }
+
+  .structure-cards {
+    grid-template-columns: 1fr;
+    max-width: 400px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .structure-card {
+    padding: var(--spacing-5);
+  }
+
+  .structure-info {
+    padding: var(--spacing-4);
+  }
+}
+
+@media (max-width: 480px) {
+  .structure-header {
+    margin-bottom: var(--spacing-6);
+  }
+
+  .card-header {
+    flex-direction: column;
+    gap: var(--spacing-2);
+    margin-bottom: var(--spacing-3);
+  }
+
+  .card-title,
+  .card-description {
+    text-align: center;
+  }
+}
